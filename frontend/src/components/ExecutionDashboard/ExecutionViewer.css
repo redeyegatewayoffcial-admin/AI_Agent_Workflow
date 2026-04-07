@@ -1,0 +1,239 @@
+.execution-dashboard {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100vh;
+  background: radial-gradient(circle at 20% 20%, #111827, #0b0f1a);
+  color: #e5e7eb;
+}
+
+.execution-header {
+  background: rgba(17, 24, 39, 0.7);
+  padding: 20px;
+  border-bottom: 1px solid #1f2937;
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.execution-info span {
+  margin-right: 12px;
+  color: #9ca3af;
+}
+
+.live {
+  color: #10b981;
+  animation: pulse 1.5s infinite;
+}
+
+.completed {
+  color: #60a5fa;
+}
+
+.execution-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  height: 100%;
+}
+
+.timeline-panel {
+  border-right: 1px solid #1f2937;
+  overflow-y: auto;
+  padding: 20px;
+  background: linear-gradient(180deg, #0f172a, #0b1220);
+}
+
+.details-panel {
+  overflow-y: auto;
+  padding: 20px;
+  background: linear-gradient(180deg, #0b1220, #0f172a);
+}
+
+.execution-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.timeline-event {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border-left: 4px solid #60a5fa;
+  border-radius: 10px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.timeline-event:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.event-icon {
+  font-size: 24px;
+  min-width: 30px;
+}
+
+.event-content {
+  flex: 1;
+  font-size: 12px;
+}
+
+.event-type {
+  font-weight: 700;
+  color: #e5e7eb;
+}
+
+.event-time {
+  color: #6b7280;
+  font-size: 11px;
+}
+
+/* Agent Thinking Styles */
+.agent-thinking {
+  background: linear-gradient(90deg, rgba(96, 165, 250, 0.12), rgba(16, 185, 129, 0.12));
+  border-left: 4px solid #60a5fa;
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+}
+
+.thinking-header {
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.thinking-content {
+  font-family: Monaco, monospace;
+  color: #a5b4fc;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.cursor {
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Tool Execution Card */
+.tool-execution-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid #1f2937;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.tool-header {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  cursor: pointer;
+  align-items: center;
+}
+
+.tool-header:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.tool-icon {
+  font-size: 16px;
+}
+
+.tool-name {
+  flex: 1;
+  font-weight: 500;
+}
+
+.status-badge {
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-weight: bold;
+}
+
+.tool-execution-card.invoking .status-badge {
+  background: rgba(251, 191, 36, 0.2);
+  color: #fbbf24;
+}
+
+.tool-execution-card.success .status-badge {
+  background: rgba(16, 185, 129, 0.2);
+  color: #10b981;
+}
+
+.tool-details {
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.25);
+  border-top: 1px solid #1f2937;
+  font-family: monospace;
+  font-size: 12px;
+}
+
+/* Error Recovery */
+.error-recovery {
+  background: rgba(248, 113, 113, 0.12);
+  border-left: 4px solid #f87171;
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+}
+
+.error-header {
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.error-message {
+  color: #fecaca;
+  font-family: monospace;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.recovery-status {
+  color: #fca5a5;
+  font-size: 12px;
+}
+
+/* Final Output */
+.final-output-section {
+  background: rgba(16, 185, 129, 0.08);
+  padding: 20px;
+  border-top: 1px solid #064e3b;
+}
+
+.output-box {
+  background: rgba(0, 0, 0, 0.35);
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid #10b981;
+  font-family: monospace;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.8;
+  }
+}
